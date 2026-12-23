@@ -1,6 +1,6 @@
 #include "quickjs_code_loader.h"
 
-#include <glog/logging.h>
+#include <rime/logging.h>
 
 #include <algorithm>
 #include <filesystem>
@@ -16,25 +16,25 @@
 
 void QuickJSCodeLoader::logJsError(JSContext* ctx, const char* prefix, const char* file, int line) {
   if (!JS_HasException(ctx)) {
-    google::LogMessage(file, line, google::GLOG_ERROR).stream()
+    ::rime::LogMessage(::rime::LogSeverity::Error, file, line).stream()
         << "[qjs] the latest exception might be already processed.";
     return;
   }
 
   const JSValue exception = JS_GetException(ctx);
   const char* message = JS_ToCString(ctx, exception);
-  google::LogMessage(file, line, google::GLOG_ERROR).stream()
+  ::rime::LogMessage(::rime::LogSeverity::Error, file, line).stream()
       << "[qjs]" << prefix << ' ' << message;
   JS_FreeCString(ctx, message);  // Free the C string
 
   const JSValue stack = JS_GetPropertyStr(ctx, exception, "stack");
   if (const char* stackTrace = JS_ToCString(ctx, stack);
       stackTrace != nullptr && *stackTrace != '\0') {
-    google::LogMessage(file, line, google::GLOG_ERROR).stream()
+    ::rime::LogMessage(::rime::LogSeverity::Error, file, line).stream()
         << "[qjs] JS stack trace: " << stackTrace;
     JS_FreeCString(ctx, stackTrace);  // Free the C string
   } else {
-    google::LogMessage(file, line, google::GLOG_ERROR).stream() << "[qjs] JS stack trace is null.";
+    ::rime::LogMessage(::rime::LogSeverity::Error, file, line).stream() << "[qjs] JS stack trace is null.";
   }
 
   JS_FreeValue(ctx, stack);

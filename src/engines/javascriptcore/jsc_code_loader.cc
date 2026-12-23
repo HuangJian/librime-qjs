@@ -1,5 +1,5 @@
 #include "jsc_code_loader.h"
-#include <glog/logging.h>
+#include <rime/logging.h>
 #include <algorithm>
 #include <filesystem>
 #include <fstream>

@@ -1,5 +1,5 @@
 #include "jscode_utils.h"
-#include <glog/logging.h>
+#include <rime/logging.h>
 #include <regex>
 #include <sstream>
 

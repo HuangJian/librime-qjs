@@ -1,5 +1,5 @@
 #include "qjs_translator.h"
-#include <glog/logging.h>
+#include <rime/logging.h>
 
 template <typename T_JS_VALUE>
 QuickJSTranslator<T_JS_VALUE>::QuickJSTranslator(const Ticket& ticket,

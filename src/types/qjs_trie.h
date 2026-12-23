@@ -1,6 +1,6 @@
 #pragma once
 
-#include <glog/logging.h>
+#include <rime/logging.h>
 #include "dicts/trie.h"
 #include "engines/js_macros.h"
 #include "js_wrapper.h"

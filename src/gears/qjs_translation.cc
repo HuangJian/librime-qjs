@@ -1,5 +1,5 @@
 #include "qjs_translation.h"
-#include <glog/logging.h>
+#include <rime/logging.h>
 
 template <typename T_JS_VALUE>
 QuickJSTranslation<T_JS_VALUE>::QuickJSTranslation(an<Translation> translation,

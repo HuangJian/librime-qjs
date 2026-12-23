@@ -1,4 +1,4 @@
-#include <glog/logging.h>
+#include <rime/logging.h>
 
 extern "C" {
 void logInfoImpl(const char* message) {

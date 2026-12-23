@@ -4,7 +4,7 @@
 #include <rime/schema.h>
 #include <rime/ticket.h>
 
-#include <glog/logging.h>
+#include <rime/logging.h>
 #include <map>
 #include <memory>
 #include <typeinfo>

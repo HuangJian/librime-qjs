@@ -1,6 +1,6 @@
 #pragma once
 
-#include <glog/logging.h>
+#include <rime/logging.h>
 #include <string>
 
 #include "types/qjs_types.h"

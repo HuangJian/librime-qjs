@@ -186,7 +186,7 @@ void JscEngineImpl::logErrorStackTrace(const JSValueRef& exception,
 
   auto* objException = JSValueToObject(ctx_, exception, nullptr);
   const auto strStack = toStdString(getObjectProperty(objException, "stack"));
-  google::LogMessage(file, line, google::GLOG_ERROR).stream()
+  ::rime::LogMessage(::rime::LogSeverity::Error, file, line).stream()
       << "[qjs] JSC exception: " << toStdString(exception) << "\n"
       << (strStack.empty() ? "No stack trace available." : strStack);
 }
@@ -333,7 +333,7 @@ JSValueRef JscEngineImpl::jsLog(const JSContextRef ctx,
                                 const JSValueRef arguments[],
                                 JSValueRef* exception) {
   std::string message = processJsArguments(ctx, argumentCount, arguments, exception);
-  google::LogMessage("$jsc$", 0, google::GLOG_INFO).stream() << message;
+  ::rime::LogMessage(::rime::LogSeverity::Info, "$jsc$", 0).stream() << message;
   return JSValueMakeUndefined(ctx);
 }
 
@@ -344,6 +344,6 @@ JSValueRef JscEngineImpl::jsError(const JSContextRef ctx,
                                   const JSValueRef arguments[],
                                   JSValueRef* exception) {
   const std::string message = processJsArguments(ctx, argumentCount, arguments, exception);
-  google::LogMessage("$jsc$", 0, google::GLOG_ERROR).stream() << message;
+  ::rime::LogMessage(::rime::LogSeverity::Error, "$jsc$", 0).stream() << message;
   return JSValueMakeUndefined(ctx);
 }

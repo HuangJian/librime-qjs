@@ -1,6 +1,6 @@
 #pragma once
 
-#include <glog/logging.h>
+#include <rime/logging.h>
 
 #include "dicts/leveldb.h"
 #include "engines/js_macros.h"

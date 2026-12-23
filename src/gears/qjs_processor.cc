@@ -1,5 +1,5 @@
 #include "qjs_processor.h"
-#include <glog/logging.h>
+#include <rime/logging.h>
 
 template <typename T_JS_VALUE>
 QuickJSProcessor<T_JS_VALUE>::QuickJSProcessor(const Ticket& ticket, const Environment& environment)

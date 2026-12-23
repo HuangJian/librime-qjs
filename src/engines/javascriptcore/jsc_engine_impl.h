@@ -2,7 +2,7 @@
 
 #include <JavaScriptCore/JavaScript.h>
 #include <JavaScriptCore/JavaScriptCore.h>
-#include <glog/logging.h>
+#include <rime/logging.h>
 #include <string>
 #include <unordered_map>
 

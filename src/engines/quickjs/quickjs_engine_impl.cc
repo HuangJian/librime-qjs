@@ -260,7 +260,7 @@ void QuickJsEngineImpl::exposeLogToJsConsole(JSContext* ctx) {
 static std::string logToStringStream(JSContext* ctx, const int argc, JSValueConst* argv) {
   // FIXME: Unicode characters display incorrectly on Windows, showing "鉁?" instead of "✓".
   // While quickjs-ng's `js_print` function could help with console output,
-  // I haven't found a way to integrate it with glog's `LOG(severity)` statements.
+  // I haven't found a way to integrate it with Rime's `LOG(severity)` logging facade.
   // See related fix: https://github.com/quickjs-ng/quickjs/pull/449/files
   std::ostringstream oss;
   for (int i = 0; i < argc; i++) {
@@ -277,7 +277,7 @@ JSValue QuickJsEngineImpl::jsLog(JSContext* ctx,
                                  JSValueConst thisVal,
                                  const int argc,
                                  JSValueConst* argv) {
-  google::LogMessage("$qjs$", 0, google::GLOG_INFO).stream() << logToStringStream(ctx, argc, argv);
+  ::rime::LogMessage(::rime::LogSeverity::Info, "$qjs$", 0).stream() << logToStringStream(ctx, argc, argv);
   return JS_UNDEFINED;
 }
 
@@ -285,6 +285,6 @@ JSValue QuickJsEngineImpl::jsError(JSContext* ctx,
                                    JSValueConst thisVal,
                                    const int argc,
                                    JSValueConst* argv) {
-  google::LogMessage("$qjs$", 0, google::GLOG_ERROR).stream() << logToStringStream(ctx, argc, argv);
+  ::rime::LogMessage(::rime::LogSeverity::Error, "$qjs$", 0).stream() << logToStringStream(ctx, argc, argv);
   return JS_UNDEFINED;
 }

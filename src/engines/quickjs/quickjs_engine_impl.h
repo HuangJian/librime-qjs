@@ -1,6 +1,6 @@
 #pragma once
 
-#include <glog/logging.h>
+#include <rime/logging.h>
 #include <quickjs.h>
 #include <string>
 #include <unordered_map>
